@@ -4,6 +4,7 @@ import {usePuterStore} from "~/lib/puter";
 import Summary from "~/components/Summary";
 import ATS from "~/components/ATS";
 import Details from "~/components/Details";
+import { normalizeFeedback } from "~/lib/feedback";
 
 export const meta = () => ([
     { title: 'Resumind | Review ' },
@@ -42,8 +43,9 @@ const Resume = () => {
             const imageUrl = URL.createObjectURL(imageBlob);
             setImageUrl(imageUrl);
 
-            setFeedback(data.feedback);
-            console.log({resumeUrl, imageUrl, feedback: data.feedback });
+            const normalizedFeedback = normalizeFeedback(data.feedback);
+            setFeedback(normalizedFeedback);
+            console.log({resumeUrl, imageUrl, feedback: normalizedFeedback });
         }
 
         loadResume();

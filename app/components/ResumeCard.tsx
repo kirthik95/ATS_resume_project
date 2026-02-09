@@ -6,6 +6,7 @@ import {usePuterStore} from "~/lib/puter";
 const ResumeCard = ({ resume: { id, companyName, jobTitle, feedback, imagePath } }: { resume: Resume }) => {
     const { fs } = usePuterStore();
     const [resumeUrl, setResumeUrl] = useState('');
+    const score = feedback?.overallScore ?? 0;
 
     useEffect(() => {
         const loadResume = async () => {
@@ -27,7 +28,7 @@ const ResumeCard = ({ resume: { id, companyName, jobTitle, feedback, imagePath }
                     {!companyName && !jobTitle && <h2 className="!text-black font-bold">Resume</h2>}
                 </div>
                 <div className="flex-shrink-0">
-                    <ScoreCircle score={feedback.overallScore} />
+                    <ScoreCircle score={score} />
                 </div>
             </div>
             {resumeUrl && (

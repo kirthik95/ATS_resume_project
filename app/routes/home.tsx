@@ -4,6 +4,7 @@ import ResumeCard from "~/components/ResumeCard";
 import {usePuterStore} from "~/lib/puter";
 import {Link, useNavigate} from "react-router";
 import {useEffect, useState} from "react";
+import { emptyFeedback, normalizeFeedback } from "~/lib/feedback";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -28,9 +29,19 @@ export default function Home() {
 
       const resumes = (await kv.list('resume:*', true)) as KVItem[];
 
-      const parsedResumes = resumes?.map((resume) => (
-          JSON.parse(resume.value) as Resume
-      ))
+      const parsedResumes = resumes
+        ?.map((resume) => {
+          try {
+            const parsed = JSON.parse(resume.value) as Resume;
+            return {
+              ...parsed,
+              feedback: normalizeFeedback(parsed.feedback) ?? emptyFeedback,
+            };
+          } catch {
+            return null;
+          }
+        })
+        .filter((resume): resume is Resume => resume !== null);
 
       setResumes(parsedResumes || []);
       setLoadingResumes(false);
